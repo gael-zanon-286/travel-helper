@@ -1,0 +1,8 @@
+<h1>My Trips</h1>
+
+@for (trip of trips; track trip.id) {
+  <div class="trip-card">
+    <h2>{{ trip.name }}: {{ trip.startDate | date:'dd/MM/yyyy' }} - {{ trip.endDate | date:'dd/MM/yyyy' }}</h2>
+
+  </div>
+}
