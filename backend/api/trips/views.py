@@ -8,11 +8,11 @@ from api.trips.serializers import TripSerializer
 def trip(request):
     if request.method == 'GET':
         trips = Trip.objects.all()
-        serializer = TripSerializer(trips, many=True)
+        serializer = TripSerializer(trips, many=True, context={'request': request})
         return Response(serializer.data)
 
     elif request.method == 'POST':
-        serializer = TripSerializer(data=request.data)
+        serializer = TripSerializer(data=request.data, context={'request': request})
         serializer.is_valid(raise_exception=True)
         serializer.save()
         return Response(serializer.data, status=201)
@@ -25,11 +25,11 @@ def trip_detail(request, trip_id):
         return Response(status=404)
 
     if request.method == "GET":
-        serializer = TripSerializer(trip)
+        serializer = TripSerializer(trip, context={'request': request})
         return Response(serializer.data)
 
     elif request.method == "PUT":
-        serializer = TripSerializer(trip, data=request.data)
+        serializer = TripSerializer(trip, data=request.data, context={'request': request})
         serializer.is_valid(raise_exception=True)
         serializer.save()
         return Response(serializer.data)

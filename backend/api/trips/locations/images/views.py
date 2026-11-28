@@ -5,7 +5,7 @@ from api.trips.locations.images.models import Image
 from api.trips.locations.images.serializers import ImageSerializer
 from api.trips.locations.models import Location
 
-
+# TODO: When deploying to production, will need to handle image storage persistency.
 @api_view(['GET', 'POST'])
 def image(request, trip_id, location_id):
     try:
