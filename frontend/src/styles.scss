@@ -1,1 +1,39 @@
 @import "primeicons/primeicons.css";/* You can add global styles to this file, and also import other style files */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+body {
+  font-family: 'Inter', sans-serif;
+  min-height: 100%;
+  margin: 0;
+  background-color: #e3e4e9;
+}
+
+:root {
+  --p-font-family: 'Inter', sans-serif;
+}
+
+.app-header {
+  height: 4rem;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+
+  padding: 0 2rem;
+
+  background-color: #20232B;
+  border-bottom: 1px solid #7984B0;
+  box-shadow: 0 4px 12px #7984B0;
+
+  position: relative;
+  z-index: 1;
+}
+
+h1 {
+  font-size: 1.75rem;
+  font-weight: 600;
+}
+
+h2 {
+  font-size: 1.25rem;
+  font-weight: 600;
+}

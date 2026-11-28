@@ -1,8 +1,38 @@
-<h1>My Trips</h1>
+<div class="flex flex-col items-center gap-4">
+  <h1 class="trips-title">My Trips</h1>
+</div>
 
-@for (trip of trips; track trip.id) {
-  <div class="trip-card">
-    <h2>{{ trip.name }}: {{ trip.startDate | date:'dd/MM/yyyy' }} - {{ trip.endDate | date:'dd/MM/yyyy' }}</h2>
+<div class="trip-list">
+  @if (trips$ | async; as trips) {
+      @for (trip of trips; track trip.id) {
+        <p-card>
+          <div class="trip-card">
+            <div class="trip-card-header">
+              <div class="trip-card-info">
+                <h2>{{ trip.name }}</h2>
+                <div class="trip-dates">
+                  <svg data-p-icon="calendar"></svg>
+                  <span>{{ trip.startDate | date:'dd/MM/yyyy' }} - {{ trip.endDate | date:'dd/MM/yyyy' }}</span>
+                </div>
+              </div>
+              <button class="delete-button" pButton iconOnly aria-label="Delete" (click)="deleteTrip(trip.id!)">
+                <svg data-p-icon="times" color="red"></svg>
+              </button>
+            </div>
 
-  </div>
-}
+            @if (trip.previewImages?.length) {
+              <div class="trip-images">
+                @for (image of (trip.previewImages ?? []).slice(0, 5); track image.id) {
+                  <img class="preview-image" [src]="image.image"/>
+                }
+              </div>
+            }
+          </div>
+        </p-card>
+      }
+  } @else {
+    <p>Loading trips...</p>
+  }
+</div>
+
+<p-confirmdialog />

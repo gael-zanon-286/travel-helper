@@ -1,6 +1,7 @@
 export interface Trip {
-  id: number;
+  id?: number;
   name: string;
   startDate: Date;
   endDate: Date;
+  previewImages?: { id: number; image: string }[];
 }

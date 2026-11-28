@@ -1,0 +1,63 @@
+.new-trip-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+
+  padding: 0.65rem 1.1rem;
+  border-radius: 0.65rem;
+  border: none;
+
+  background-color: #5365a6;
+  color: white;
+
+  font-family: inherit;
+  font-size: 0.95rem;
+  font-weight: 600;
+
+  transition: background-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.new-trip-button:hover {
+  background-color: #45568f;
+  box-shadow: 0 3px 8px rgba(40, 50, 90, 0.25);
+}
+
+.trip-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.form-field {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.form-field label {
+  flex-shrink: 0;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: #20232B;
+}
+
+.form-field input {
+  flex: 1;
+  min-width: 0;
+  width: 100%;
+}
+
+.date-range {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: #20232B;
+}
+
+.date-range p-datepicker {
+  flex: 1;
+  min-width: 0;
+}

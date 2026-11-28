@@ -1,0 +1,33 @@
+<button class="new-trip-button" pButton rounded severity="primary" (click)="visible.set(true)">Create Trip</button>
+<p-dialog [pt]="dialogPT" [visible]="visible()" (visibleChange)="visible.set($event)" [modal]="true" header="New Trip" [style]="{ width: '24rem' }">
+  <div class="trip-form">
+    <div class="form-field">
+      <label pLabel for="name">Name</label>
+      <input pInputText id="name" name="name" [(ngModel)]="newTrip.name" />
+    </div>
+    <div class="date-range">
+
+      <label pLabel for="name">Date</label>
+
+      <p-datepicker
+        [(ngModel)]="newTrip.startDate"
+        name="startDate"
+        dateFormat="dd/mm/yy"
+        appendTo="body"
+      />
+
+      <span class="date-separator">-</span>
+
+      <p-datepicker
+        [(ngModel)]="newTrip.endDate"
+        name="endDate"
+        dateFormat="dd/mm/yy"
+        appendTo="body"
+      />
+    </div>
+  </div>
+  <ng-template #footer>
+      <button type="button" pButton severity="secondary" variant="outlined" (click)="visible.set(false)">Cancel</button>
+      <button type="button" pButton (click)="createTrip()">Save</button>
+  </ng-template>
+</p-dialog>
